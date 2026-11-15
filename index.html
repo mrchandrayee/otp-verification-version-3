@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>OTP Verification — Version 3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="heading">
+      <h1>OTP Verification</h1>
+      <h2>Version 3</h2>
+    </header>
+
+    <section class="phone-card" id="phoneCard" aria-label="OTP verification demo">
+      <div class="speaker"></div>
+
+      <div class="intro" id="intro">
+        <h3>Let's verify your number</h3>
+        <p>Enter the 4-digit code sent to your phone.<br>It'll auto-verify once entered.</p>
+      </div>
+
+      <form id="otpForm" autocomplete="one-time-code">
+        <div class="otp-stage" id="otpStage">
+          <div class="connections" aria-hidden="true">
+            <i class="line horizontal"></i>
+            <i class="line vertical"></i>
+          </div>
+          <div class="otp-grid" id="otpGrid">
+            <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 1" autofocus>
+            <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 2">
+            <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 3">
+            <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 4">
+          </div>
+        </div>
+      </form>
+
+      <div class="success-view" id="successView" aria-live="polite">
+        <h3>Successfully Verified!</h3>
+        <p>Your identity has been confirmed.</p>
+        <div class="success-check">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M11 25.5 20 34 38 14"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="resend" id="resend">
+        <span>Didn't receive the code?</span>
+        <button type="button" id="resendButton">Resend</button>
+      </div>
+
+      <div class="card-footer">OTP VERIFICATION</div>
+      <button class="reset-button" id="resetButton" type="button" aria-label="Reset OTP demo" title="Reset">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 11a8 8 0 0 0-14.8-3L3 11m0-5v5h5M4 13a8 8 0 0 0 14.8 3L21 13m0 5v-5h-5"/>
+        </svg>
+      </button>
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <p class="sr-only" id="status" role="status"></p>
+    </section>
+
+    <aside class="source-panel">
+      <div class="source-caption">/* Connections for Square */</div>
+      <pre><code>.connections {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .6s .3s;
+}
+
+.line {
+  position: absolute;
+  background: #343743;
+  border-radius: 40px;
+}
+
+.line.t { height: 4px; width: 130px; left: calc(50% - 65px); top: calc(50% - 65px); }
+.line.b { height: 4px; width: 130px; left: calc(50% - 65px); top: calc(50% + 61px); }
+.line.l { width: 4px; height: 130px; left: calc(50% - 65px); top: calc(50% - 65px); }
+.line.r { width: 4px; height: 130px; left: calc(50% + 61px); top: calc(50% - 65px); }
+
+.stage-square .b1,
+.stage-square .b2,
+.stage-square .b3,
+.stage-square .b4 {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.stage-square .connections { opacity: 1; }</code></pre>
+      <div class="comment-pill">Comment "OTP" for code</div>
+    </aside>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
